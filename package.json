@@ -1,0 +1,57 @@
+{
+  "name": "simpleapi",
+  "version": "1.0.0",
+  "description": "SimpleAPI 桌面版（无跨域限制）",
+  "main": "main.js",
+  "author": "nearbliss",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable",
+    "dist:installer": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "codemirror": "^5.65.16",
+    "electron": "^38.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.nearbliss.simpleapi",
+    "productName": "SimpleAPI",
+    "electronDist": "node_modules/electron/dist",
+    "electronLanguages": ["en-US", "zh-CN"],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "icon.png",
+      "vendor/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "icon": "icon.png",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "SimpleAPI.exe",
+      "useZip": true
+    },
+    "nsis": {
+      "artifactName": "SimpleAPI Setup ${version}.${ext}",
+      "oneClick": true,
+      "perMachine": false
+    }
+  }
+}
