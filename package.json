@@ -1,11 +1,16 @@
 {
   "name": "simpleapi",
   "version": "1.0.0",
-  "description": "SimpleAPI 桌面版（无跨域限制）",
+  "description": "SimpleAPI 桌面版（Tauri v2 轻量无跨域版）",
   "main": "main.js",
   "author": "nearbliss",
   "license": "MIT",
   "scripts": {
+    "prepare:web": "node scripts/prepare-web.js",
+    "tauri": "tauri",
+    "tauri:icon": "tauri icon icon.png",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build --bundles nsis",
     "start": "electron .",
     "dist": "electron-builder --win portable",
     "dist:installer": "electron-builder --win nsis"
@@ -13,6 +18,7 @@
   "devDependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@fontsource/inter": "^5.3.0",
+    "@tauri-apps/cli": "^2.5.0",
     "codemirror": "^5.65.16",
     "electron": "^38.2.0",
     "electron-builder": "^26.0.12"
